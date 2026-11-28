@@ -9,3 +9,6 @@ dist/
 .real-home/
 *.html
 !docs/*.html
+
+# graphify knowledge graph (rebuild with: graphify update .)
+graphify-out/
