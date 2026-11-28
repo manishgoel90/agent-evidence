@@ -8,6 +8,32 @@
 
 > Built by **[@manishgoel90](https://github.com/manishgoel90) · AIMM Consulting**. Preparing for SOC 2, ISO 27001/42001 or the EU AI Act with AI agents in your engineering team? **[Readiness Check $750 · Setup from $4,000 →](SERVICES.md)** · [sample client report (PDF)](docs/sample-client-report.pdf) · 📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=AI%20agent%20readiness%20check)
 
+## In plain English
+
+**The problem.** Many companies now let AI assistants write and change their software. These "AI coding agents" (Claude Code, Cursor, Codex) don't just suggest code: they open files, run commands, change live systems and send messages in Slack or GitHub, often while nobody is watching. When an auditor, a big customer or your own boss asks *"what exactly did the AI do last week, and can you prove it?"*, most companies have no answer. The only record is the AI's own chat history, which the AI itself can edit or delete.
+
+**What agent-evidence does.** It's a **flight recorder for AI agents**. Every time the AI reads a file, runs a command, touches a server or sends a message, it writes one line in a logbook: who, what, when and where. Each line is sealed to the one before it, so if anyone (including the AI) later changes or deletes a line, the seal breaks and you can see exactly where. It also highlights the moments that matter: the AI reading passwords, changing live systems, deleting things, or sending data outside the company. Then it produces a report your auditor can read, showing which compliance rules (SOC 2, ISO 27001, ISO 42001, EU AI Act) you can already prove and which you can't yet.
+
+**Who it's for.** Any company where engineers use AI coding tools *and* someone asks about security: customers sending security questionnaires, SOC 2 or ISO audits, regulated industries such as finance and health, or simply a CTO who wants to know what the AI did.
+
+**Why it matters now.** AI agents are being adopted far faster than the rules around them. Auditors and enterprise customers are starting to ask about them, and "we didn't record it" is a finding nobody wants.
+
+### Free tool, or done for you by AIMM?
+
+The tool is **free and open source**. A skilled engineer can install it in minutes. Most companies still choose to have **AIMM Consulting** do it, for the same reason they hire accountants even though tax software exists:
+
+| You do it yourself (free) | AIMM does it for you (paid) |
+|---|---|
+| Install on your own machine | Rolled out to every developer so it can't be switched off |
+| Logs stored on each laptop | Logs kept in tamper-proof storage for 6–12 months |
+| You work out what the findings mean | We review them with you and tell you what to fix first |
+| You guess what auditors want | We write the control descriptions auditors accept and support you during the audit |
+| Your engineers spend weeks on it | Done in days, by the people who built the tool |
+
+**AIMM offers:** a **Readiness Check ($750)** that shows where you stand in one week, an **Audit-Ready Setup (from $4,000)**, and an **Evidence Retainer (from $1,000/month)**. See [SERVICES.md](SERVICES.md), the [sample client report](docs/sample-client-report.pdf), or email **[info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=AI%20agent%20readiness%20check)**.
+
+## For engineers
+
 Claude Code, Cursor and Codex now read your code, run shell commands, push to git and call external systems. When an auditor, a customer's security questionnaire or your own incident review asks **"what did the AI agent do, and can you prove it?"**, most teams have nothing but chat history the agent itself can edit.
 
 agent-evidence records every agent action through Claude Code hooks into a **hash-chained ledger**, flags the moments that matter (secrets, production, force-pushes, data leaving the building, approvals switched off) and produces a report that maps the evidence to **EU AI Act, SOC 2, ISO 27001 and ISO 42001** controls.
