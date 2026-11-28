@@ -6,7 +6,7 @@
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-> Built by **[@manishgoel90](https://github.com/manishgoel90) · AIMM Consulting**. Preparing for SOC 2, ISO 27001/42001 or the EU AI Act with AI agents in your engineering team? **📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=Agent%20evidence%20audit)**
+> Built by **[@manishgoel90](https://github.com/manishgoel90) · AIMM Consulting**. Preparing for SOC 2, ISO 27001/42001 or the EU AI Act with AI agents in your engineering team? **[Readiness Check $750 · Setup from $4,000 →](SERVICES.md)** · [sample client report (PDF)](docs/sample-client-report.pdf) · 📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=AI%20agent%20readiness%20check)
 
 Claude Code, Cursor and Codex now read your code, run shell commands, push to git and call external systems. When an auditor, a customer's security questionnaire or your own incident review asks **"what did the AI agent do, and can you prove it?"**, most teams have nothing but chat history the agent itself can edit.
 
@@ -123,7 +123,15 @@ Useful for "what happened last week?", but imported records are marked **lower a
 
 agent-evidence is free and open source. **AIMM Consulting** helps teams roll out AI coding agents in regulated environments: hook deployment via managed settings, immutable log shipping, control narratives your auditor accepts, and reviews of agent permissions, skills and MCP servers.
 
-**📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=Agent%20evidence%20audit)**
+| Offer | Price |
+|---|---|
+| **AI Agent Readiness Check**: one week on your team, findings report, control gap list, fix plan | **$750** (credited towards Setup) |
+| **Audit-Ready Setup**: managed-settings deployment, write-once log storage / SIEM, tuned policies, control narratives | **from $4,000** |
+| **Evidence Retainer**: monthly reviewed evidence, high-risk triage, audit fieldwork support | **from $1,000 / month** |
+
+Details: **[SERVICES.md](SERVICES.md)** · what you receive: **[sample client report (PDF)](docs/sample-client-report.pdf)** · one-pager: [PDF](docs/agent-evidence-one-pager.pdf)
+
+**📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=AI%20agent%20readiness%20check)**
 
 Also by the same author: **[skill-shield](https://github.com/manishgoel90/skill-shield)**, a security scanner and token auditor for Agent Skills and MCP servers.
 
