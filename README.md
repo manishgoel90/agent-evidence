@@ -1,1 +1,130 @@
-# agent-evidence
+# 🧾 agent-evidence
+
+**A tamper-evident audit trail for AI coding agents, and the evidence pack your auditor will ask for.**
+
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+> Built by **[@manishgoel90](https://github.com/manishgoel90) · AIMM Consulting**. Preparing for SOC 2, ISO 27001/42001 or the EU AI Act with AI agents in your engineering team? **📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=Agent%20evidence%20audit)**
+
+Claude Code, Cursor and Codex now read your code, run shell commands, push to git and call external systems. When an auditor, a customer's security questionnaire or your own incident review asks **"what did the AI agent do, and can you prove it?"**, most teams have nothing but chat history the agent itself can edit.
+
+agent-evidence records every agent action through Claude Code hooks into a **hash-chained ledger**, flags the moments that matter (secrets, production, force-pushes, data leaving the building, approvals switched off) and produces a report that maps the evidence to **EU AI Act, SOC 2, ISO 27001 and ISO 42001** controls.
+
+![Sample evidence report](docs/report-screenshot.png)
+
+<sub>Sample report from a demo session: [`docs/sample-report.html`](docs/sample-report.html). The agent read `.env`, posted a log file to a paste site and restarted a production deployment, and each one is flagged with the ledger record it came from.</sub>
+
+## Quick start
+
+**As a Claude Code plugin** (recording starts as soon as it's installed):
+
+```text
+/plugin marketplace add manishgoel90/agent-evidence
+/plugin install agent-evidence@agent-evidence
+```
+
+**Or with pip:**
+
+```bash
+pipx install git+https://github.com/manishgoel90/agent-evidence
+agent-evidence install --write          # adds the hooks to ~/.claude/settings.json (keeps a .bak)
+```
+
+Then work as usual, and when you need answers:
+
+```bash
+agent-evidence findings --since 7d               # what happened that matters
+agent-evidence report --since 30d -o report.html # the evidence pack (also -f md / -f json)
+agent-evidence verify                            # has anyone tampered with the log?
+```
+
+Zero dependencies, Python 3.10+, about 50 ms per hook call. Nothing leaves your machine.
+
+## What gets recorded
+
+One record per event (session start and end, prompt submitted, tool attempted, completed or failed) with: UTC time, user, host, session, working directory, git branch and commit, permission mode, tool, target files, URLs, commands, outcome and duration.
+
+**Privacy by design:**
+- **Secrets are redacted before they're written:** API keys, tokens, JWTs, passwords, private keys and `user:pass@` URLs.
+- **Prompts and tool output are fingerprinted, not stored:** you get a SHA-256 hash and length. Opt in with `AGENT_EVIDENCE_LOG_PROMPTS=1` if your policy needs the text.
+- **Transcripts are sealed at session end:** their hash is recorded, and `AGENT_EVIDENCE_ARCHIVE_TRANSCRIPTS=1` also keeps a copy.
+
+## What gets flagged
+
+| Rule | Severity | When |
+|---|---|---|
+| AE-INTEGRITY-001 | critical | The agent touched the evidence ledger itself |
+| AE-OVERSIGHT-001 | high | A session ran with permission prompts disabled (`bypassPermissions`) |
+| AE-SECRETS-001 | high | `.env`, SSH keys, cloud credentials, kubeconfig, `.netrc`, `.pem` … read, copied or uploaded |
+| AE-PROD-001 | high | `kubectl apply`, `terraform apply`, `--context prod`, deploy commands, production hosts |
+| AE-DESTRUCT-001 | high | `rm -rf ~`, `git push --force`, `git reset --hard`, `DROP TABLE` … |
+| AE-NET-002 | high | Data sent to request-capture, paste or tunnel services (webhook.site, paste sites, ngrok …) |
+| AE-CHANGE-001 | low–medium | The agent committed, pushed or merged (confirm review) |
+| AE-EXT-001 | medium | The agent acted in an external system via MCP (sent a Slack message, merged a PR …) |
+| AE-NET-001 | low / medium | Network access; medium when outside your `--allow-domain` list |
+| AE-ERR-001 | info | A tool call failed |
+
+Built to stay quiet on normal work: heredoc script bodies, commit messages, `echo` strings and file *contents* aren't treated as actions, and every rule has false-positive tests taken from real sessions.
+
+## Control coverage
+
+Each report rates every control **Evidence present**, **Needs attention** or **Gap**, and explains why:
+
+| Framework | Controls |
+|---|---|
+| EU AI Act | Art. 12 record-keeping · Art. 14 human oversight · Art. 19 / 26(6) log retention (≥ 6 months) |
+| SOC 2 | CC6.1 logical access · CC6.6 boundary protection · CC7.2 monitoring · CC8.1 change management |
+| ISO/IEC 27001:2022 | A.8.15 logging · A.8.16 monitoring activities · A.8.32 change management |
+| ISO/IEC 42001:2023 | A.6.2.8 AI system event logs · A.9 use of AI systems |
+
+> **Evidence support, not certification or legal advice.** The EU AI Act's logging, oversight and retention duties apply to *high-risk* AI systems; most coding-agent use isn't high-risk, so for most teams those rows are good practice that auditors and customers increasingly expect.
+
+## How tamper-evidence works, and its limits
+
+Every record stores the hash of the record before it. Edit, delete, reorder or truncate anything and `verify` names the exact record:
+
+```text
+❌ Ledger integrity FAILED: 6 records
+   - seq 2: contents altered after it was written
+```
+
+**The honest limit:** something with write access to the ledger could rebuild the *entire* chain consistently. So:
+
+1. **Publish anchors.** `agent-evidence anchor` prints `SEQ:HASH`. Paste it into a ticket, a commit or an email, somewhere the agent can't edit. `verify --anchor SEQ:HASH` then catches any rewrite.
+2. **Mirror off the machine.** `AGENT_EVIDENCE_MIRROR=/mnt/audit` writes a second copy. Point it at write-once storage (S3 Object Lock, a SIEM drop folder) for real immutability.
+3. **Deploy hooks via managed settings,** so agents and users can't remove them.
+4. **Know the gap:** tool calls Claude Code rejects *before* running (permission denials) never reach hooks. Enable Claude Code's OpenTelemetry `tool_decision` events if you need those too.
+
+## Backfill past sessions
+
+```bash
+agent-evidence import   # reads ~/.claude/projects/*/*.jsonl
+```
+
+Useful for "what happened last week?", but imported records are marked **lower assurance**: Claude Code's transcript format is internal and the agent can edit those files. Controls that depend on logging stay at "Gap" until live hooks are recorded.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `install [--scope user\|project\|local] [--write]` | Print or merge the hook configuration (idempotent, keeps other hooks) |
+| `status` | Ledger location, size, integrity, where hooks are installed |
+| `findings [--since 7d] [--min-severity medium] [--allow-domain D]` | Terminal list of findings |
+| `report [--since 30d] [-f html\|md\|json] [-o FILE] [--allow-domain D]` | Evidence pack (exit 1 if integrity fails) |
+| `verify [--anchor SEQ:HASH] [--json]` | Check the chain |
+| `anchor` | Print the current head to publish |
+| `import [--root DIR]` | Backfill from transcripts |
+
+`AGENT_EVIDENCE_HOME` moves the ledger (default `~/.agent-evidence`).
+
+## 👋 Need help passing the audit?
+
+agent-evidence is free and open source. **AIMM Consulting** helps teams roll out AI coding agents in regulated environments: hook deployment via managed settings, immutable log shipping, control narratives your auditor accepts, and reviews of agent permissions, skills and MCP servers.
+
+**📩 [info@aimmconsulting.in](mailto:info@aimmconsulting.in?subject=Agent%20evidence%20audit)**
+
+Also by the same author: **[skill-shield](https://github.com/manishgoel90/skill-shield)**, a security scanner and token auditor for Agent Skills and MCP servers.
+
+MIT licensed.

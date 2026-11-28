@@ -1,0 +1,15 @@
+{
+  "name": "agent-evidence",
+  "description": "Tamper-evident audit trail and compliance evidence for AI coding agents.",
+  "owner": {
+    "name": "manishgoel90 (AIMM Consulting)",
+    "email": "info@aimmconsulting.in"
+  },
+  "plugins": [
+    {
+      "name": "agent-evidence",
+      "source": "./",
+      "description": "Records every Claude Code action into a hash-chained ledger and produces auditor-ready evidence reports."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "agent-evidence",
+  "version": "0.1.0",
+  "description": "Tamper-evident audit trail and compliance evidence (EU AI Act, SOC 2, ISO 27001/42001) for Claude Code sessions.",
+  "author": {
+    "name": "manishgoel90 (AIMM Consulting)",
+    "email": "info@aimmconsulting.in"
+  },
+  "homepage": "https://github.com/manishgoel90/agent-evidence",
+  "license": "MIT",
+  "keywords": [
+    "audit",
+    "compliance",
+    "soc2",
+    "eu-ai-act",
+    "iso42001",
+    "security",
+    "hooks"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
