@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-evidence"
+version = "0.1.0"
+description = "Tamper-evident audit trail and compliance evidence (EU AI Act, SOC 2, ISO 27001/42001) for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "manishgoel90 (AIMM Consulting)", email = "info@aimmconsulting.in" }]
+keywords = ["audit", "compliance", "soc2", "eu-ai-act", "iso42001", "claude-code", "ai-agents", "security"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Security"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+agent-evidence = "agent_evidence.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/manishgoel90/agent-evidence"
+
+[tool.setuptools.packages.find]
+include = ["agent_evidence*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
