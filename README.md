@@ -145,6 +145,10 @@ Useful for "what happened last week?", but imported records are marked **lower a
 
 `AGENT_EVIDENCE_HOME` moves the ledger (default `~/.agent-evidence`).
 
+## Who uses it
+
+Using agent-evidence? **[Add your company to ADOPTERS.md](ADOPTERS.md)**.
+
 ## 👋 Need help passing the audit?
 
 agent-evidence is free and open source. **AIMM Consulting** helps teams roll out AI coding agents in regulated environments: hook deployment via managed settings, immutable log shipping, control narratives your auditor accepts, and reviews of agent permissions, skills and MCP servers.
